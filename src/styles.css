@@ -1,0 +1,250 @@
+/* Krowdly — design tokens & global styles */
+:root {
+  /* Color */
+  --bg: #FAF8F4;
+  --bg-2: #F2EEE6;
+  --bg-3: #EAE4D7;
+  --ink: #0E0E0C;
+  --ink-2: #2A2926;
+  --muted: #6B6862;
+  --muted-2: #9A968D;
+  --line: #E3DDD0;
+  --line-2: #D4CCB8;
+  --card: #FFFFFF;
+  --accent: oklch(0.68 0.14 55);          /* terracotta/amber */
+  --accent-ink: oklch(0.42 0.13 50);       /* deeper for text on bg */
+  --accent-soft: oklch(0.94 0.04 60);
+  --sage: oklch(0.58 0.06 150);            /* Leadflow secondary */
+  --sage-soft: oklch(0.95 0.02 150);
+  --danger: oklch(0.55 0.18 25);
+  --success: oklch(0.62 0.12 155);
+
+  /* Type */
+  --display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing scale (8px base) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Radii */
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 14px;
+  --r-4: 20px;
+  --r-pill: 999px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px rgba(14, 14, 12, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(14, 14, 12, 0.10), 0 2px 6px rgba(14, 14, 12, 0.04);
+  --shadow-lg: 0 24px 60px -20px rgba(14, 14, 12, 0.18), 0 4px 12px rgba(14, 14, 12, 0.06);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+p { margin: 0; line-height: 1.55; color: var(--ink-2); }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  padding: 14px 20px;
+  border-radius: var(--r-pill);
+  transition: transform 120ms ease, background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn-primary {
+  background: var(--ink); color: #FFFCF5;
+}
+.btn-primary:hover { background: #1a1a17; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-primary:active { transform: translateY(0); box-shadow: none; }
+
+.btn-accent {
+  background: var(--accent); color: #1a1407;
+}
+.btn-accent:hover { filter: brightness(0.96); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-accent:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: transparent; color: var(--ink); border-color: var(--line-2);
+}
+.btn-ghost:hover { background: var(--bg-2); border-color: var(--ink); }
+
+.btn-link {
+  padding: 0; background: transparent; color: var(--ink);
+  font-weight: 500; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;
+  border-bottom: 1px solid var(--ink); border-radius: 0; padding-bottom: 2px;
+}
+.btn-link:hover { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
+
+.btn-lg { padding: 16px 26px; font-size: 15px; }
+.btn-sm { padding: 10px 14px; font-size: 13px; }
+
+/* arrow */
+.arrow {
+  display: inline-block; width: 14px; height: 14px;
+  transition: transform 160ms ease;
+}
+.btn:hover .arrow { transform: translateX(3px); }
+
+/* ---------- Forms ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 13px; font-weight: 500; color: var(--ink-2);
+  letter-spacing: 0.01em;
+}
+.field .hint { font-size: 12px; color: var(--muted); }
+.field .err { font-size: 12px; color: var(--danger); display: flex; align-items: center; gap: 4px; }
+.input, .select, .textarea {
+  font-family: var(--body); font-size: 15px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 13px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-2);
+  width: 100%;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+.input::placeholder, .textarea::placeholder { color: var(--muted-2); }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--ink-2); }
+.input:focus, .select:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(14, 14, 12, 0.06);
+}
+.field.error .input, .field.error .select, .field.error .textarea {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px oklch(0.55 0.18 25 / 0.08);
+}
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%230E0E0C' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+.textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+
+.checkbox {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--ink-2); line-height: 1.5;
+  cursor: pointer;
+}
+.checkbox input { 
+  appearance: none;
+  width: 18px; height: 18px; flex-shrink: 0;
+  border: 1.5px solid var(--line-2);
+  border-radius: 4px; background: var(--card);
+  margin-top: 1px;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+.checkbox input:hover { border-color: var(--ink); }
+.checkbox input:checked {
+  background: var(--ink); border-color: var(--ink);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'><path d='M1 5l3.5 3.5L11 1.5' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat; background-position: center;
+}
+.checkbox a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* ---------- Misc ---------- */
+.eyebrow {
+  font-family: var(--body);
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.eyebrow::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); display: inline-block;
+}
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-2); color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+.divider { height: 1px; background: var(--line); border: none; margin: 0; }
+
+.kr-logo {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.kr-logo .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+/* container widths */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.container-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+
+/* page surface inside an artboard — looks like a real page */
+.page { background: var(--bg); min-height: 100%; }
+
+/* mobile artboard */
+.mobile-page { background: var(--bg); width: 100%; min-height: 100%; font-size: 14px; }
+
+/* placeholder image (for when not using unsplash) */
+.placeholder {
+  background:
+    repeating-linear-gradient(135deg, var(--bg-3) 0 12px, transparent 12px 24px),
+    var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* hero photo treatment */
+.photo {
+  border-radius: var(--r-3);
+  overflow: hidden;
+  background: var(--bg-3);
+  position: relative;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }

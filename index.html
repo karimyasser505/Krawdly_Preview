@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krowdly — Marketing That Fills Tables, and Books Trucks.</title>
+  <meta name="description" content="Krowdly is a results-driven marketing agency for U.S. restaurants and home-service businesses. We turn paid ads, content, and SEO into revenue.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/styles.css">
+  <link rel="stylesheet" href="src/chrome.css">
+  <link rel="stylesheet" href="src/booking.css">
+  <link rel="stylesheet" href="src/page-home.css">
+  <link rel="stylesheet" href="src/page-landing.css">
+  <link rel="stylesheet" href="src/page-leadflow.css">
+  <link rel="stylesheet" href="src/page-rest.css">
+  <link rel="stylesheet" href="src/responsive.css">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    /* Page transition */
+    .page-enter { animation: page-in 220ms cubic-bezier(.2,.9,.3,1); }
+    @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+
+  <!-- Component scripts (order matters — dependencies first) -->
+  <script type="text/babel" src="src/chrome.jsx"></script>
+  <script type="text/babel" src="src/booking.jsx"></script>
+  <script type="text/babel" src="src/page-home.jsx"></script>
+  <script type="text/babel" src="src/page-landing.jsx"></script>
+  <script type="text/babel" src="src/page-leadflow.jsx"></script>
+  <script type="text/babel" src="src/page-rest.jsx"></script>
+
+  <!-- App entry point with hash-based SPA routing -->
+  <script type="text/babel">
+    /* global React, ReactDOM */
+    /* global KrLogo, Icon, Nav, Footer, MobileDrawer */
+    /* global BookingForm, CalendarStep */
+    /* global HomePage, LogoWall, Testimonial, Stat, LeadflowMockup, CtaStrip */
+    /* global LandingPage */
+    /* global LeadflowPage, DemoModal */
+    /* global ServicesPage, IndustriesPage, AboutPage, ContactPage, LegalPage */
+    const { useState, useEffect, useCallback } = React;
+
+    function useHash() {
+      const [hash, setHash] = useState(() => window.location.hash.slice(1) || 'home');
+      useEffect(() => {
+        const handler = () => {
+          const h = window.location.hash.slice(1) || 'home';
+          setHash(h);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        };
+        window.addEventListener('hashchange', handler);
+        return () => window.removeEventListener('hashchange', handler);
+      }, []);
+      return hash;
+    }
+
+    const LEGAL_PAGES = { privacy: 'Privacy Policy', terms: 'Terms of Service', cookies: 'Cookie Policy', disclaimer: 'Disclaimer' };
+
+    function App() {
+      const page = useHash();
+      const [demoOpen, setDemoOpen] = useState(false);
+      const openDemo = useCallback(() => setDemoOpen(true), []);
+      const closeDemo = useCallback(() => setDemoOpen(false), []);
+
+      // Keep modal closed when navigating
+      useEffect(() => { setDemoOpen(false); }, [page]);
+
+      // Update title per page
+      useEffect(() => {
+        const titles = {
+          home: 'Krowdly — Marketing That Fills Tables, and Books Trucks.',
+          landing: 'Book a Free Strategy Call — Krowdly',
+          leadflow: 'Leadflow — Every Lead, One Inbox | Krowdly',
+          services: 'Services — Krowdly',
+          industries: 'Industries We Serve — Krowdly',
+          about: 'About Us — Krowdly',
+          contact: 'Contact — Krowdly',
+        };
+        document.title = titles[page] || (LEGAL_PAGES[page] ? `${LEGAL_PAGES[page]} — Krowdly` : 'Krowdly');
+      }, [page]);
+
+      function renderPage() {
+        if (page === 'landing') return <LandingPage demoState="default" />;
+        if (page === 'leadflow') return <LeadflowPage onOpenDemo={openDemo} onBookCall={openDemo} />;
+        if (page === 'services') return <ServicesPage onBookCall={openDemo} />;
+        if (page === 'industries') return <IndustriesPage onBookCall={openDemo} />;
+        if (page === 'about') return <AboutPage onBookCall={openDemo} />;
+        if (page === 'contact') return <ContactPage onBookCall={openDemo} />;
+        if (LEGAL_PAGES[page]) return <LegalPage onBookCall={openDemo} title={LEGAL_PAGES[page]} />;
+        // default: home
+        return <HomePage onOpenDemo={openDemo} onBookCall={openDemo} />;
+      }
+
+      return (
+        <>
+          <div key={page} className="page-enter">
+            {renderPage()}
+          </div>
+          <DemoModal open={demoOpen} onClose={closeDemo} demoState="default" />
+        </>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

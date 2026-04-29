@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(gunzip -c \"C:/Users/karim/.claude/projects/C--Users-karim-Downloads-krowdly-marketing-agency--claude-worktrees-great-leavitt-8df924/981f75ab-3a3b-4ba4-b17e-0282c43dd3f0/tool-results/webfetch-1777485614432-4308vo.bin\")",
+      "Read(//tmp/**)",
+      "Bash(tar -tf /tmp/design_output.tar)",
+      "Bash(tar -xf /tmp/design_output.tar -C /tmp/)",
+      "Bash(cp \"/tmp/krowdly-marketing-agency/project/styles.css\" src/styles.css)",
+      "Bash(cp \"/tmp/krowdly-marketing-agency/project/chrome.css\" src/chrome.css)",
+      "Bash(cp \"/tmp/krowdly-marketing-agency/project/booking.css\" src/booking.css)",
+      "Bash(cp \"/tmp/krowdly-marketing-agency/project/page-home.css\" src/page-home.css)",
+      "Bash(cp \"/tmp/krowdly-marketing-agency/project/page-landing.css\" src/page-landing.css)",
+      "Bash(cp \"/tmp/krowdly-marketing-agency/project/chrome.jsx\" src/chrome.jsx)",
+      "Bash(cp \"/tmp/krowdly-marketing-agency/project/booking.jsx\" src/booking.jsx)",
+      "Bash(cp \"/tmp/krowdly-marketing-agency/project/page-home.jsx\" src/page-home.jsx)",
+      "Bash(cp \"/tmp/krowdly-marketing-agency/project/page-landing.jsx\" src/page-landing.jsx)",
+      "Bash(cp \"/tmp/krowdly-marketing-agency/project/page-leadflow.jsx\" src/page-leadflow.jsx)",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}
